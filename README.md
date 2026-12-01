@@ -1,8 +1,7 @@
 # Fleet Intelligence System
 
-Streamlit and MySQL fleet operations app for the existing `omnilogistics` database.
-The Command Center brings fleet status, dispatch work and route activity into one view. Fleet, driver and operations records can also be maintained from
-the app, with a database connection check on the System page.
+Fleet Intelligence is a Streamlit and MySQL app for a logistics company. It helps dispatchers see
+the fleet, open jobs and routes in one view, and manage the records behind them without writing SQL.
 
 ## What the app includes
 
@@ -37,12 +36,27 @@ AI service or API key.
 1. Create and activate a virtual environment.
    - Windows: `python -m venv .venv` then `.venv\Scripts\activate`
 2. Install dependencies: `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` and fill in `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
-4. For a new empty database, select the database and run `database/schema.sql` as a MySQL administrator.
-   For the existing database from the course, keep its tables and data; do not run `BACKUP.sql`.
-5. Run `database/create_app_user.sql` as a MySQL administrator after replacing its placeholder password.
-   The account needs `SELECT`, `INSERT`, `UPDATE` and `DELETE` grants for CRUD.
-6. Start the app: `streamlit run app.py`
+3. Create the database. In MySQL Workbench (MySQL 8), as an administrator:
+   - Run `CREATE DATABASE omnilogistics CHARACTER SET utf8mb4;` and then `USE omnilogistics;`
+   - Open and run `database/schema.sql` (eight tables and one view).
+   - Optional: run `database/sample_data.sql` for a small fictional data set, so the app is not empty.
+   - If you already have the course `omnilogistics` database, skip this step.
+4. Optional: run `database/create_app_user.sql` after replacing its placeholder password. It creates
+   the `fleet_app` account with only `SELECT`, `INSERT`, `UPDATE` and `DELETE` rights.
+5. Copy `.env.example` to `.env` and fill in `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD`.
+6. Start the app: `streamlit run app.py`, then open http://localhost:8501
+
+## Usage
+
+- **Command Center:** read the fleet metrics, map and charts. Open *Dispatch board* to filter open
+  jobs, search them and export them as CSV.
+- **Fleet:** choose Trucks, Brands, Garages or Drivers. **Operations:** choose Jobs, Cargo, Routes or Customers.
+- **Find a record:** type in *Search records* above the table.
+- **Add or change a record:** open *Create or edit record*, choose *Create* or *Edit*, fill in the form
+  and press *Save record*. Problems are listed and nothing is saved until they are fixed.
+- **Delete a record:** open *Delete record*, choose it, tick the confirmation and press *Delete*. Deletion is
+  blocked while other records use it.
+- **System:** check the database connection. *Refresh data* in the top bar checks it again.
 
 ## Validation and error handling
 
@@ -76,8 +90,10 @@ components/     theme, status bar, panels, fleet map, shared UI helpers, bootstr
 services/       job status rules, workflow safeguards, image assets
 repositories/   allow-listed SQL access and dashboard reports
 utils/          config, db engine and connection status, logging, SQL guard, error messages
-database/       schema.sql, create_app_user.sql, update_garages_to_route_network.sql
-docs/           DEFINITIONS.md, DESIGN.md, VALIDATION_AND_ERRORS.md
+database/       schema.sql, sample_data.sql, create_app_user.sql, create_test_database.sql,
+                update_garages_to_route_network.sql
+tests/          pytest suite
+docs/           DEFINITIONS.md, DESIGN.md, VALIDATION_AND_ERRORS.md, WEEK5_TESTING_ACTIVITY.md
 assets/         local images, ignored by git
 ```
 
@@ -106,7 +122,7 @@ The app uses eight tables in the MySQL `omnilogistics` database (full definition
 
 ## Safety
 
-- The app never issues DDL and never recreates tables. The supplied dump contains `DROP TABLE` and must not be run against the live database.
+- The app never issues DDL and never recreates tables. `database/schema.sql` only creates missing objects.
 - Credentials come from environment variables or `.env`. `.env` is git-ignored and passwords are redacted from logs.
 - Raw database errors go to `logs/app.log`; the UI shows short messages.
 - CRUD is limited to the eight known application tables and uses bound values. MySQL foreign-key constraints remain authoritative.
