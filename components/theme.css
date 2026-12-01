@@ -1,6 +1,6 @@
 
-/* Shared design tokens and Streamlit component styling for the app. */
 <style>
+/* Shared design tokens and Streamlit component styling for the app. */
 :root {
   --fi-bg:#121514;
   --fi-panel:#191D1B;
@@ -76,8 +76,8 @@ footer { visibility:hidden; }
 [data-testid="stMetricLabel"] { color:var(--fi-muted); font-size:12px; line-height:18px; letter-spacing:.025em; }
 [data-testid="stMetricValue"] { color:var(--fi-text); font-family:var(--fi-mono) !important; font-size:28px; line-height:32px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
 [data-testid="stMetricDelta"] { font-size:.75rem; }
-[data-testid="stProgress"] > div { background:#353B37; border-radius:2px; }
-[data-testid="stProgress"] > div > div { background:var(--fi-ochre); border-radius:2px; }
+[data-testid="stProgressBarTrack"] { background:#353B37; border-radius:2px; }
+[data-testid="stProgressBarTrack"] > div { background:var(--fi-ochre); border-radius:2px; }
 
 .stButton > button { min-height:2.45rem; border:1px solid var(--fi-line); border-radius:var(--fi-radius-sm); background:var(--fi-raised); color:var(--fi-text); font-weight:600; box-shadow:none; transition:background .12s,border-color .12s; }
 .stButton > button:hover { border-color:var(--fi-ochre); background:#2B332E; color:#FFF; transform:none; }

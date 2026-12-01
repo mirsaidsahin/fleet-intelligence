@@ -105,11 +105,11 @@ try:
                         f"{review_count} trucks have a pending job whose planned start time has passed. "
                         "Dispatch should confirm or reschedule these assignments."
                     )
-                fig = px.bar(counts, x="Vehicles", y="Status", orientation="h", color="Status",
+                fig = px.bar(counts, x="Vehicles", y="Status", orientation="h", color="Status", text="Vehicles",
                              color_discrete_map={"In Transit": "#7D9AA5", "Available": "#8FA37A",
                                                  "Scheduled": "#D69A4A", "Past-start review": "#C77658",
                                                  "Assignment conflict": "#9B8D7A"})
-                fig.update_traces(marker_line_width=0, text=counts["Vehicles"], textposition="outside",
+                fig.update_traces(marker_line_width=0, textposition="outside",
                                   cliponaxis=False, textfont={"color": "#ECEDE6", "size": 12})
                 fig.update_layout(height=340, margin={"l": 4, "r": 8, "t": 8, "b": 8, "pad": 0}, showlegend=False,
                                   **TRANSPARENT,
